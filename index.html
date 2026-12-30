@@ -6,40 +6,45 @@
   <meta name="theme-color" content="#fff9e9">
   <meta name="description" content="DoodlePalm Studios creates imaginative children's storybooks, coloring books, puzzles, and activity books.">
   <title>DoodlePalm Studios | Little Books. Big Imaginations.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --ink:#161616; --paper:#fff9e9; --teal:#22dce1; --lime:#b9f929; --yellow:#ffe329; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
-    .artwork { position:relative; width:min(100%,1199px); margin:auto; }
+    body { margin:0; background:var(--paper) url("paper-texture.webp") repeat; background-size:512px 512px; color:var(--ink); font-family:system-ui,-apple-system,'Segoe UI',sans-serif; }
+    .artwork { position:relative; width:100%; margin:auto; }
+    /* The paper texture continues behind the artwork and all sections. */
     .artwork img { display:block; width:100%; height:auto; }
+    /* This is the user's exact, unedited logo file, overlaid on the illustration. */
+    .artwork .original-logo {position:absolute;z-index:1;left:7.0%;top:0.7%;width:26.6%;height:auto;mix-blend-mode:multiply;}
     .hotspot { position:absolute; display:block; border-radius:999px; z-index:2; }
     .hotspot:focus-visible { outline:4px solid #005a62; outline-offset:3px; background:#fff7; }
-    /* Positions measured against the original 1199 × 1312 artwork. */
-    .home { left:46.5%; top:6.8%; width:11.5%; height:6%; }
-    .nav-books { left:58.2%; top:6.8%; width:14%; height:6%; }
-    .nav-about { left:72.5%; top:6.8%; width:12%; height:6%; }
-    .nav-contact { left:85%; top:6.8%; width:12.5%; height:6%; }
-    .hero-books { left:27%; top:47.6%; width:46%; height:11%; }
-    .storybooks { left:14%; top:90.8%; width:27%; height:6%; }
-    .activities { left:59%; top:90.8%; width:28%; height:6%; }
-    .details { max-width:1050px; margin:0 auto; padding:32px 20px 65px; }
-    .section { scroll-margin-top:20px; padding:40px 0; border-top:3px dashed #9ddf25; }
-    .section h2 { font-size:clamp(28px,5vw,44px); margin:0 0 14px; }
-    .section p { line-height:1.7; max-width:760px; }
-    .book-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-    .book-card { border:3px solid var(--ink); border-radius:24px; padding:24px; box-shadow:5px 6px 0 var(--ink); background:#c9f8f8; }
-    .book-card:nth-child(2) { background:#f1d9ff; }
-    .book-card h3 { margin:0 0 10px; font-size:23px; }
-    .book-card p { margin:0; }
-    footer { background:var(--yellow); border-top:3px solid var(--ink); padding:22px; text-align:center; font-weight:700; }
-    @media(max-width:600px) { .details {padding:18px 16px 45px;} .book-grid {grid-template-columns:1fr;} .section {padding:30px 0;} }
+    /* Click targets positioned over the approved 1672 × 941 artwork. */
+    .home { left:46.2%; top:3.6%; width:10.8%; height:9.4%; }
+    .nav-books { left:57.4%; top:3.6%; width:12.5%; height:9.4%; }
+    .nav-about { left:69.6%; top:3.6%; width:12.8%; height:9.4%; }
+    .nav-contact { left:82.1%; top:3.6%; width:10.8%; height:9.4%; }
+    .hero-books { left:33.4%; top:49.0%; width:32.3%; height:12.0%; }
+    .storybooks { left:31.5%; top:88.3%; width:15.5%; height:7.0%; }
+    .activities { left:64.0%; top:87.0%; width:18.3%; height:7.3%; }
+    .details { max-width:1600px; margin:0 auto; padding:55px clamp(18px,4vw,65px) 75px; background:transparent; border-left:0; border-right:0; border-radius:0; }
+    .section { scroll-margin-top:24px; padding:45px 0; border-top:5px wavy #9ddf25; border-top-style:dashed; text-align:center; }
+    .section h2 { font-family:'Fredoka',system-ui,sans-serif; font-weight:700; font-size:clamp(34px,5vw,62px); line-height:1.1; margin:0 0 25px; color:#20d9e0; -webkit-text-stroke:2px #161616; paint-order:stroke fill; text-shadow:4px 5px 0 #ffe329,7px 8px 0 #161616; }
+    .section p { line-height:1.6; max-width:760px; margin:10px auto; font-weight:700; }
+    .book-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; text-align:left; }
+    .book-card { border:4px solid var(--ink); border-radius:34px; padding:clamp(22px,3vw,38px); box-shadow:7px 9px 0 var(--ink); background:#bdf5f7; position:relative; overflow:hidden; } .book-card:before {content:'✦';position:absolute;right:20px;top:8px;color:#ffe329;font-size:54px;-webkit-text-stroke:2px #161616;pointer-events:none;} .book-card:nth-child(2):before {content:'✳';color:#b5fa31;} 
+    .book-card:nth-child(2) { background:#ebd0fa; }
+    .book-card h3 { font-family:'Fredoka',system-ui,sans-serif; margin:0 48px 12px 0; font-size:clamp(24px,2.8vw,35px); line-height:1.15; font-weight:700; }
+    .book-card p { margin:0 0 22px; font-size:17px; } .bubble-link {display:inline-block; font-family:'Fredoka',system-ui,sans-serif; font-weight:700; font-size:clamp(16px,2vw,21px); background:#ffe329; border:3px solid #161616; border-radius:48% 52% 47% 53% / 54% 48% 52% 46%; box-shadow:0 5px 0 #20d9e0,0 8px 0 #161616; padding:12px 23px; color:#161616; text-decoration:none; transition:transform .15s;} .bubble-link:hover,.bubble-link:focus-visible {transform:translateY(-3px);outline-offset:4px;} .book-card:nth-child(2) .bubble-link {background:#b5fa31;} .mini-tag {display:inline-block;font-family:'Fredoka',sans-serif;font-weight:700;background:#fff9e9;border:2px solid #161616;border-radius:30px;padding:5px 13px;margin:0 0 16px;font-size:14px;} .details-intro {text-align:center;font-weight:800;font-size:18px; margin:0 auto 25px;max-width:750px;} .about-card {background:#d5fa80;border:4px solid #161616;border-radius:32px;box-shadow:6px 7px 0 #161616;padding:25px;max-width:850px;margin:auto;} 
+    footer { font-family:'Fredoka',system-ui,sans-serif; background:var(--yellow); border-top:3px solid var(--ink); padding:22px; text-align:center; font-weight:700; }
+    @media(max-width:600px) { .artwork {min-width:0;} .details {padding:18px 16px 45px;border-radius:18px;border-left:0;border-right:0;} .book-grid {grid-template-columns:1fr;gap:20px;} .section {padding:30px 0;} .book-card:before{font-size:35px;} }
   </style>
 </head>
 <body id="home">
   <main>
     <div class="artwork" aria-label="DoodlePalm Studios illustrated homepage">
-      <img src="homepage-art.webp" width="1199" height="1312" alt="DoodlePalm Studios. Little Books. Big Imaginations. Discover children's storybooks and coloring and activity books." fetchpriority="high">
+      <img src="homepage-art.webp" width="1672" height="941" alt="DoodlePalm Studios. Little Books. Big Imaginations. Discover children's storybooks and coloring and activity books." fetchpriority="high">
+      <img class="original-logo" src="doodlepalm-original-logo.webp" alt="Original DoodlePalm Studios logo" width="1536" height="1024">
       <a class="hotspot home" href="#home" aria-label="Home"></a>
       <a class="hotspot nav-books" href="#books" aria-label="Our Books"></a>
       <a class="hotspot nav-about" href="#about" aria-label="About Us"></a>
@@ -50,16 +55,21 @@
     </div>
 
     <div class="details" id="books">
+      <p class="details-intro">🌴 Pick a category and discover your next adventure!</p>
       <section class="section" id="storybooks">
         <h2>Children's Storybooks</h2>
         <div class="book-grid">
           <article class="book-card">
+            <span class="mini-tag">Nature mysteries • Storybooks</span>
             <h3>Gary the Gator, Nature Detective!</h3>
-            <p>Meet Gary and discover a world of curious mysteries and nature-filled adventures. Book details and shopping links coming soon.</p>
+            <p>Meet Gary and discover a world of curious mysteries and nature-filled adventures. Explore Gary’s nature-filled mysteries and adventures.</p>
+            <a class="bubble-link" href="#contact">Book Updates ✦</a>
           </article>
           <article class="book-card">
+            <span class="mini-tag">New adventures ahead</span>
             <h3>More Stories Coming Soon</h3>
             <p>New characters, colorful adventures, and big imaginations are on their way.</p>
+            <a class="bubble-link" href="#about">Meet the Studio ✦</a>
           </article>
         </div>
       </section>
@@ -67,22 +77,26 @@
         <h2>Coloring &amp; Activity Books</h2>
         <div class="book-grid">
           <article class="book-card">
+            <span class="mini-tag">Coloring • Dinosaurs</span>
             <h3>Dinosaur Discovery</h3>
-            <p>Prehistoric coloring adventures for creative young explorers. Book details and shopping links coming soon.</p>
+            <p>Prehistoric coloring adventures for creative young explorers.</p>
+            <a class="bubble-link" href="#contact">Book Updates ✦</a>
           </article>
           <article class="book-card">
+            <span class="mini-tag">Color • Play • Discover</span>
             <h3>More Activities Coming Soon</h3>
             <p>Coloring, puzzles, mazes, and hands-on fun for growing imaginations.</p>
+            <a class="bubble-link" href="#about">Meet the Studio ✦</a>
           </article>
         </div>
       </section>
       <section class="section" id="about">
         <h2>About DoodlePalm Studios</h2>
-        <p>We create colorful books that spark curiosity, inspire creativity, and make every page feel like an adventure.</p>
+        <div class="about-card"><p>We create colorful books that spark curiosity, inspire creativity, and make every page feel like an adventure.</p></div>
       </section>
       <section class="section" id="contact">
         <h2>Contact</h2>
-        <p>Want to connect with DoodlePalm Studios? Contact information will be added here soon.</p>
+        <div class="about-card"><p>Want to connect with DoodlePalm Studios? Contact information will be added here soon.</p></div>
       </section>
     </div>
   </main>
